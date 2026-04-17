@@ -1,0 +1,445 @@
+```html id="d2m8sk"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>cylindahead</title>
+
+<style>
+body {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 15px;
+  background: #0000aa;
+  color: #e0e0ff;
+  margin: 0;
+  padding: 0;
+  line-height: 1.75;
+}
+
+a { color: #ffff88; }
+a:visited { color: #ccccff; }
+a:hover { color: #ffffff; text-decoration: underline; }
+
+td { vertical-align: top; }
+
+#nav {
+  width: 210px;
+  min-width: 210px;
+  border-right: 1px solid #4444cc;
+  padding: 16px 12px;
+  font-size: 13px;
+  line-height: 2;
+}
+
+.nav-label {
+  display: inline-block;
+  background: #aaaaaa;
+  color: #0000aa;
+  padding: 1px 8px;
+  font-weight: bold;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  margin-bottom: 6px;
+}
+
+#nav a { display: block; padding: 1px 0; }
+
+#content {
+  padding: 20px 32px 40px 28px;
+  max-width: 780px;
+}
+
+h1 {
+  font-size: 1.25em;
+  display: inline-block;
+  background: #aaaaaa;
+  color: #0000aa;
+  padding: 3px 14px;
+  margin-bottom: 1em;
+  font-weight: bold;
+  letter-spacing: 0.05em;
+}
+
+h2 {
+  font-size: 0.95em;
+  color: #ffffff;
+  margin-top: 2em;
+  margin-bottom: 0.6em;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border-bottom: 1px solid #3333aa;
+  padding-bottom: 3px;
+}
+
+hr { border: none; border-top: 1px solid #3333aa; margin: 1.5em 0; }
+
+p { margin-bottom: 1em; max-width: 720px; }
+
+ul { margin: 0.4em 0 0.8em 0; padding: 0; list-style: none; }
+
+li {
+  margin-bottom: 1em;
+  padding-left: 1.4em;
+  position: relative;
+  max-width: 720px;
+}
+
+li::before { content: ">"; position: absolute; left: 0; color: #8888ff; }
+
+b { color: #ffffff; }
+i { color: #aaaaff; font-style: italic; }
+
+code {
+  background: #000077;
+  color: #e0e0ff;
+  padding: 1px 5px;
+  border: 1px solid #4444cc;
+}
+
+pre.ascii {
+  background: #000077;
+  color: #aaaaff;
+  padding: 10px;
+  border: 1px solid #4444cc;
+  font-size: 12px;
+  overflow-x: auto;
+}
+
+.blink { animation: blink 1s step-end infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+.currently {
+  font-size: 12px;
+  line-height: 1.9;
+  margin-top: 4px;
+}
+
+.footer {
+  font-size: 12px;
+  color: #7777bb;
+  margin-top: 2.5em;
+  border-top: 1px solid #3333aa;
+  padding-top: 0.8em;
+}
+</style>
+</head>
+
+<body>
+
+<table width="100%" cellpadding="0" cellspacing="0" border="0">
+<tr>
+
+<td id="nav">
+  <span class="nav-label">CYLINDAHEAD</span>
+
+<pre class="ascii">
+   ______      _ _           _       _
+  / ____/___ _(_) |__  ___  (_)___  (_)___
+ / /   / __ `/ / / _ \/ _ \/ / __ \/ / __ \
+/ /___/ /_/ / / /  __/  __/ / / / / / /_/ /
+\____/\__,_/_/_/\___/\___/_/_/ /_/_/\____/
+</pre>
+
+  <a href="#about">Homepage</a>
+  <a href="#kernel">Linux Kernel</a>
+  <a href="#lowlevel">Low-Level C</a>
+  <a href="#opensource">Open Source</a>
+  <a href="#hardware">Hardware</a>
+  <a href="#cyberdeck">Cyberdecks</a>
+  <a href="#gaming">Gaming</a>
+  <a href="#dc">DC Animated</a>
+  <a href="#music">Music & DJing</a>
+  <a href="#links">Links</a>
+
+  <span class="nav-label">NOW</span>
+  <ul class="currently">
+    <li>Reading: <i>Linux Kernel Dev</i></li>
+    <li>Watching: BTAS</li>
+    <li>Playing: MW2 / PS3</li>
+    <li>Learning: Strudel patterns</li>
+    <li>Building: KVM lab</li>
+  </ul>
+</td>
+
+<td id="content">
+
+<h1 id="about">cylindahead</h1>
+
+<pre class="ascii">
+~$ whoami
+cylindahead
+~$ uptime
+learning continuously
+</pre>
+
+<p>
+This is a working log rather than a portfolio. It tracks what I am actively trying to
+understand at a deeper level: how operating systems manage resources, how software
+behaves close to the hardware, and how systems are built end-to-end. Most sections
+reflect ongoing work rather than completed expertise.
+</p>
+
+<hr />
+
+<h2 id="kernel">Linux Kernel Development</h2>
+
+<pre class="ascii">
+$ grep -r "struct task_struct" kernel/
+</pre>
+
+<p>
+The kernel is where most abstractions in user space originate. The goal is not to
+understand everything, but to understand how key subsystems interact and where
+decisions are actually made.
+</p>
+
+<ul>
+<li><b>Memory management.</b>
+Understanding how virtual memory is implemented: page tables, address translation,
+lazy allocation via page faults, and reclaim when memory pressure increases.
+The gap between <code>malloc()</code> in user space and physical memory is large,
+and most of the interesting behavior happens in between.</li>
+
+<li><b>Process and scheduling.</b>
+Studying how tasks are represented (<code>task_struct</code>) and scheduled using
+CFS. The concept of <i>virtual runtime</i> and fairness between processes becomes
+important once multiple workloads compete for CPU time.</li>
+
+<li><b>VFS and I/O.</b>
+Looking at how files, devices, and sockets are abstracted through common interfaces.
+The VFS layer shows how different storage backends can behave consistently.</li>
+
+<li><b>Reading approach.</b>
+Tracing execution paths from syscalls into kernel space. Using <code>git log</code>,
+<code>git blame</code>, and mailing list discussions to understand why code exists,
+not just what it does.</li>
+
+<li><b>Practical setup.</b>
+Compiling minimal kernels and testing them in QEMU. Fast iteration matters more than
+full configuration coverage at this stage.</li>
+
+<li><b>Objective.</b>
+Reach the point where contributing a small patch is realistic, not theoretical.</li>
+</ul>
+
+<hr />
+
+<h2 id="lowlevel">Low-Level Programming (C)</h2>
+
+<pre class="ascii">
+char *buf = malloc(4096);
+read(fd, buf, 4096);
+</pre>
+
+<p>
+Working in C exposes the cost of every operation. There is no automatic memory
+management or hidden runtime behavior, which makes it a useful tool for building
+accurate mental models.
+</p>
+
+<ul>
+<li><b>Memory model.</b>
+Stack vs heap allocation, pointer arithmetic, alignment, and lifetime management.
+Understanding how misuse leads to undefined behavior rather than predictable errors.</li>
+
+<li><b>Interfaces.</b>
+Direct interaction with the OS through syscalls. File descriptors, pipes, and
+process control provide a clearer picture of how user programs actually execute.</li>
+
+<li><b>Debugging.</b>
+Using tools like <code>gdb</code>, <code>strace</code>, and <code>valgrind</code>
+to observe program behavior rather than guessing.</li>
+
+<li><b>Why it matters.</b>
+Even when using higher-level languages, these concepts still apply underneath.
+Knowing them reduces reliance on assumptions.</li>
+</ul>
+
+<hr />
+
+<h2 id="opensource">Open Source</h2>
+
+<p>
+Open source is treated as a primary learning resource rather than just a distribution
+model for software.
+</p>
+
+<ul>
+<li><b>Reading over writing.</b>
+Spending more time understanding existing code than trying to produce new code quickly.</li>
+
+<li><b>Reproducibility.</b>
+Focusing on issues that can be reproduced locally before attempting fixes.</li>
+
+<li><b>Project selection.</b>
+Systems-related projects where behavior is observable and meaningful (kernel, eBPF tools).</li>
+
+<li><b>Long-term aim.</b>
+Contribute small, correct changes that align with existing design rather than rewriting systems.</li>
+</ul>
+
+<hr />
+
+<h2 id="hardware">Hardware</h2>
+
+<pre class="ascii">
+CPU -> Cache -> RAM -> Disk
+         |
+       Latency
+</pre>
+
+<p>
+Hardware provides the constraints that software operates within. Understanding those
+constraints changes how systems are designed and debugged.
+</p>
+
+<ul>
+<li><b>Diagnostics.</b>
+Approaching hardware issues methodically: isolating components, verifying POST,
+and checking stability under load.</li>
+
+<li><b>Home lab.</b>
+Designing a system capable of running multiple virtual machines without instability.
+Memory capacity and reliability are more important than peak CPU performance.</li>
+
+<li><b>Thermals and power.</b>
+Recognizing that cooling and power delivery are often the real bottlenecks, not raw specs.</li>
+
+<li><b>Used hardware.</b>
+Evaluating trade-offs between cost, efficiency, and longevity when sourcing components.</li>
+</ul>
+
+<hr />
+
+<h2 id="cyberdeck">Cyberdecks</h2>
+
+<pre class="ascii">
+[ display ]
+[ keyboard ]
+[ compute ]
+[ battery ]
+</pre>
+
+<p>
+Cyberdecks are interesting because they force decisions. Unlike general-purpose
+machines, every component has to justify its existence.
+</p>
+
+<ul>
+<li><b>Influence.</b>
+Ube Boobey's builds emphasize usability and layout rather than purely visual design.</li>
+
+<li><b>Constraints.</b>
+Limited space, power, and thermal capacity create real engineering trade-offs.</li>
+
+<li><b>Design focus.</b>
+Keyboard integration, display clarity, and battery life determine usability more
+than raw compute power.</li>
+
+<li><b>Use case.</b>
+A portable terminal for SSH, editing, and documentation rather than general computing.</li>
+</ul>
+
+<hr />
+
+<h2 id="gaming">Gaming</h2>
+
+<p>
+Games are treated as systems rather than just content. The focus is on how mechanics,
+constraints, and feedback loops are implemented.
+</p>
+
+<ul>
+<li><b>Holstin.</b>
+Interesting for its rendering approach and controlled camera system, which shapes
+player perception rather than reacting to it.</li>
+
+<li><b>COD MW2.</b>
+Consistent mechanics and pacing make it easy to return to. The design loop is tight
+and predictable in a good way.</li>
+
+<li><b>PS3.</b>
+Considering either jailbreaking for extended functionality or reusing the chassis
+as the basis for a custom PC build.</li>
+
+<li><b>Observation.</b>
+Good games communicate rules clearly without explicit instruction.</li>
+</ul>
+
+<hr />
+
+<h2 id="dc">DC Animated</h2>
+
+<pre class="ascii">
+[ Gotham ]
+   |
+[ Stories ]
+</pre>
+
+<p>
+Preference for DC animated series comes from consistency in tone and structure.
+</p>
+
+<ul>
+<li><b>Batman: The Animated Series.</b>
+Self-contained episodes that still contribute to a coherent world.</li>
+
+<li><b>Writing.</b>
+Focus on character decisions and consequences rather than spectacle.</li>
+
+<li><b>Consistency.</b>
+Maintains internal logic across episodes without needing constant escalation.</li>
+</ul>
+
+<hr />
+
+<h2 id="music">Music &amp; DJing</h2>
+
+<pre class="ascii">
+kick -> groove -> variation -> transition
+</pre>
+
+<p>
+Music is approached through structure and progression rather than isolated tracks.
+</p>
+
+<ul>
+<li><b>Jazzman Deep.</b>
+The Inspiration Show provides a consistent reference for pacing and selection.</li>
+
+<li><b>Strudel.</b>
+A JavaScript-based live coding environment that forces explicit control over rhythm
+and sequencing rather than relying on pre-built tools.</li>
+
+<li><b>Learning focus.</b>
+Timing, phrasing, and transitions. Understanding how tracks fit together over time.</li>
+
+<li><b>Approach.</b>
+Start with simple patterns and build complexity gradually.</li>
+</ul>
+
+<hr />
+
+<h2 id="links">Links</h2>
+
+<ul>
+<li><a href="https://kernelnewbies.org">kernelnewbies.org</a></li>
+<li><a href="https://lwn.net">LWN.net</a></li>
+<li><a href="https://lore.kernel.org">lore.kernel.org</a></li>
+<li><a href="https://strudel.cc">strudel.cc</a></li>
+<li><a href="https://www.youtube.com/@UbeBoobey">Ube Boobey</a></li>
+<li><a href="https://github.com/cylindahead">github.com/cylindahead</a></li>
+</ul>
+
+<p class="footer">
+cylindahead &mdash; Stellenbosch, South Africa <span class="blink">_</span>
+</p>
+
+</td>
+</tr>
+</table>
+
+</body>
+</html>
+```
